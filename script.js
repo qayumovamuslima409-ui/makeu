@@ -20,7 +20,7 @@ const ui = {
         buildLabel: "Твой персональный разбор",
         buildTitle: "Собираем формулу красоты",
         build: ["Сверяем геометрию лица...", "Учитываем возраст, волосы и тип кожи...", "Собираем светофор анти-ошибок и шпаргалку..."],
-        match: "Совпадение с твоим ритмом —",
+        match: "Ответов учтено —",
         resultTitle: "Твоя персональная формула",
         summary: "Разбор объединяет твои ответы о лице, возрасте, волосах, коже и утреннем ритме. Это бережные ориентиры, а не строгие правила.",
         passportHeading: "Паспорт профиля",
@@ -62,7 +62,7 @@ const ui = {
         detailsHeading: "Подробный разбор по пунктам",
         detailsSubtitle: "Твой ответ и понятное объяснение каждого совета.",
         yourAnswer: "Твой ответ:",
-        qaHeading: "Научно-медицинские вопросы",
+        qaHeading: "Справка по коже и волосам",
         qaSubtitle: "Короткие справочные ответы о коже головы, волосах и коже.",
         disclaimerTitle: "Важно: ",
         disclaimer: "BeautyGuide даёт научно-справочную информацию, не ставит диагноз и не заменяет консультацию врача. При тревожных симптомах обратись к дерматологу или врачу очно.",
@@ -96,7 +96,7 @@ const ui = {
         buildLabel: "Your personal guide",
         buildTitle: "Putting your beauty formula together",
         build: ["Checking face shape...", "Considering age, hair and skin...", "Preparing your do-and-avoid guide..."],
-        match: "Fit for your routine —",
+        match: "Answers used —",
         resultTitle: "Your personal formula",
         summary: "This guide brings together your answers about face shape, age, hair, skin and morning routine. These are flexible ideas, not strict rules.",
         passportHeading: "Your profile passport",
@@ -172,7 +172,7 @@ const ui = {
         buildLabel: "Shaxsiy tavsiyalaringiz",
         buildTitle: "Go'zallik formulangiz tayyorlanmoqda",
         build: ["Yuz shakli ko'rib chiqilmoqda...", "Yosh, soch va teri xususiyatlari hisobga olinmoqda...", "Tavsiyalar va sartarosh uchun eslatma tayyorlanmoqda..."],
-        match: "Kundalik ritmingizga moslik —",
+        match: "Javoblar hisobga olindi —",
         resultTitle: "Siz uchun shaxsiy formula",
         summary: "Bu tavsiyalar yuz shakli, yosh, soch, teri va ertalabki odatlaringiz haqidagi javoblaringizni birlashtiradi. Ular qat'iy qoida emas, moslashtiriladigan yo'l-yo'riqdir.",
         passportHeading: "Profil pasporti",
@@ -852,12 +852,8 @@ function describeFace(key) {
     return faceLooks[answers.face] || faceLooks.oval;
 }
 
-function percentageMatch() {
-    let score = 91;
-    if (answers.time === "quick" && answers.goal === "natural") score += 4;
-    if (answers.skin === "dry" && answers.age === "40plus") score += 2;
-    if (answers.porosity === "porous" && answers.texture !== "straight") score += 1;
-    return Math.min(score, 98);
+function answeredCount() {
+    return Object.values(answers).filter(Boolean).length;
 }
 
 function visualMarkup() {
@@ -1008,7 +1004,7 @@ function renderDetails() {
 function renderResults() {
     const t = ui[language];
     const face = describeFace(answers.face);
-    $("match-percent").textContent = `${percentageMatch()}%`;
+    $("match-percent").textContent = `${answeredCount()}/${questions.length}`;
     $("result-title").textContent = t.resultTitle;
     $("result-summary").textContent = `${t.summary} ${format(t.profileContext, { age: answerLabel("age"), skin: answerLabel("skin"), scalp: answerLabel("scalp") })}`;
     renderProfilePassport();
